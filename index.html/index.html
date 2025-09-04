@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aarthi K. M. — 2D & 3D Artist</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent: #b48bff;
+      --accent-2: #7ed4c6;
+      --muted: #cfd2e1;
+      --shadow: 0 8px 24px rgba(0,0,0,.6);
+      --radius-lg: 22px;
+      --space: clamp(16px, 2.5vw, 28px);
+      --maxw: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+
+      /* ✅ Try local JPEG first, fallback to online image */
+      background: url('background.jpeg') no-repeat center center fixed,
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Dark overlay for readability */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: -1;
+    }
+
+    .container { max-width: var(--maxw); margin: auto; padding: 0 var(--space); }
+    header {
+      position: sticky; top: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+      box-shadow: var(--shadow);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px var(--space);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      display: grid; place-items: center;
+      color: #fff; font-weight: 700;
+    }
+    .nav a {
+      padding: 8px 14px; border-radius: 999px;
+      transition: .3s; border: 1px solid transparent; color: #fff;
+    }
+    .nav a:hover { border-color: var(--accent); color: var(--accent); }
+    .nav .primary { background: var(--accent); color: #fff; }
+    .nav .primary:hover { box-shadow: 0 0 12px var(--accent); }
+
+    section { padding: calc(var(--space)*3) 0; text-align: center; }
+    h1,h2 { margin-bottom: 16px; }
+    h1 {
+      font-size: clamp(2.4rem,5vw,3.6rem);
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      -webkit-background-clip: text; color: transparent;
+      animation: fadeInUp 1s ease;
+    }
+    h2 { font-size: 2rem; color: var(--accent-2); }
+    p.lead { max-width: 800px; margin: auto; color: var(--muted); line-height: 1.6; }
+
+    .cta { margin-top: 24px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 22px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.05);
+      color: #fff; transition: .3s;
+    }
+    .btn:hover {
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow: 0 0 16px var(--accent);
+    }
+
+    /* Project Cards */
+    .gallery {
+      display: grid; gap: var(--space);
+      grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+      margin-top: 2em;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 0 20px var(--accent); }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-content { padding: 16px; text-align: left; }
+    .card-content h3 { color: var(--accent); margin-bottom: 8px; }
+    .card-content p { color: var(--muted); font-size: .95rem; line-height: 1.4; }
+
+    /* Wave divider */
+    .wave {
+      display: block;
+      height: 80px;
+      background: url('https://svgshare.com/i/uVY.svg') repeat-x;
+      background-size: cover;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid; gap: var(--space);
+      grid-template-columns: 1fr 1fr; align-items: center;
+      margin-top: 2em; text-align: left;
+    }
+    @media(max-width:900px){ .about-grid { grid-template-columns: 1fr; text-align: center; } }
+
+    /* Skills */
+    .service-grid {
+      display: grid; gap: var(--space);
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      margin-top: 2em;
+    }
+    .service {
+      background: rgba(255,255,255,0.1);
+      padding: 20px; border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .service h3 { margin-bottom: 10px; color: var(--accent); }
+
+    footer {
+      padding: 20px; background: rgba(0,0,0,0.85);
+      text-align: center; color: var(--muted);
+    }
+    .socials { margin-top: 10px; display: flex; gap: 14px; justify-content: center; }
+    .socials a { transition: .3s; color: #fff; }
+    .socials a:hover { color: var(--accent); }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed; bottom: 20px; right: 20px;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 50%;
+      width: 50px; height: 50px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; cursor: pointer;
+      box-shadow: var(--shadow); transition: .3s;
+    }
+    .back-to-top:hover { box-shadow: 0 0 20px var(--accent); }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="logo">A</span> Aarthi K. M.</a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a class="primary" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container">
+      <h1>Hi, I’m Aarthi K. M.</h1>
+      <p class="lead">2D & 3D Artist passionate about concept art, character design, and immersive environments.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">View My Work</a>
+        <a class="btn" href="mailto:aarthikm2004@gmail.com?subject=Portfolio Inquiry&body=Hello Aarthi, I am interested in your work.">Email Me</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave"></div>
+
+  <section class="work" id="work">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="gallery">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1607083207823-007d2a6bdb11?q=80&w=1400&auto=format&fit=crop" alt="Packaging redesign">
+          <div class="card-content">
+            <h3>Packaging Redesign</h3>
+            <p>2D & 3D packaging redesign project focused on sustainability and clean aesthetics.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1582552938357-32b906df71e5?q=80&w=1400&auto=format&fit=crop" alt="Dress visualization">
+          <div class="card-content">
+            <h3>2D Dress Visualization</h3>
+            <p>Created custom dress models to showcase fabric flow, silhouette, and style for lookbooks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave"></div>
+
+  <section class="about" id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <p>I am a passionate and detail-oriented 2D and 3D Artist with a strong foundation in visual storytelling, character design, and environment creation. My work spans branding, product design, and conceptual development, blending artistic vision with functionality to deliver impactful visuals.</p>
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li>B.E. Computer Science and Design (2022 - 2026)</li>
+            <li>V.V.C.R. Murugesanar Sengunthar Girls Hr.Sec.School (2021 - 2022)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave"></div>
+
+  <section class="services" id="skills">
+    <div class="container">
+      <h2>Skills & Tools</h2>
+      <div class="service-grid">
+        <div class="service">
+          <h3>Design & 2D Tools</h3>
+          <p>Photoshop, Illustrator, Animate, Canva</p>
+        </div>
+        <div class="service">
+          <h3>3D Tools</h3>
+          <p>Blender, Maya</p>
+        </div>
+        <div class="service">
+          <h3>Soft Skills</h3>
+          <p>Team Collaboration, Problem Solving, Communication, Creative Thinking, Time Management</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave"></div>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="lead">Let’s connect! Reach out for collaborations, freelance opportunities, or full-time roles.</p>
+      <div class="cta">
+        <a class="btn primary" href="Aarthi-resume.pdf" download>Download Resume</a>
+        <a class="btn" href="mailto:aarthikm2004@gmail.com?subject=Portfolio Inquiry&body=Hello Aarthi, I am interested in your work.">Email Me</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Aarthi K. M. — 2D & 3D Artist</p>
+    <div class="socials">
+      <a href="#">ArtStation</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'});">↑</button>
+</body>
+</html>
